@@ -463,3 +463,156 @@ nav a::after{background:var(--gold2);height:1px}
    no lugar das artes geradas por IA ===== */
 .faixa-imagem img{object-position:center 42%;border:1px solid rgba(201,162,75,.45)}
 #como-funciona{background:linear-gradient(90deg,rgba(4,13,26,.96),rgba(5,18,42,.90) 55%,rgba(5,18,42,.94)),url('../img/fundo-como-funciona.jpg?v=14') center/cover}
+
+
+/* ===== v15: minimalista, cores modernas e leves (pedido do Eduardo) =====
+   Fundo claro predominante, azul-marinho só como acento fino,
+   dourado discreto em linhas e detalhes, nada pesado. */
+:root{
+  --bg:#faf9f6; --card:#ffffff; --ink:#1a2436; --muted:#5c6675;
+  --navy:#1d3557; --navy2:#24406b; --navy3:#2e4d80;
+  --gold:#b08d4f; --gold2:#c2a15e; --gold-claro:#d3b878;
+  --linha:#e5dfd2; --linha-fraca:#ede8dc;
+  --texto:#1a2436; --texto2:#4c5769; --texto3:#6d7789;
+  --fundo:#faf9f6; --fundo2:#f4f1ea; --fundo3:#eef0f3;
+}
+body{background:var(--bg);color:var(--ink)}
+::selection{background:#e9dcbc;color:var(--navy)}
+:focus-visible{outline-color:var(--gold)}
+.pular{background:var(--navy);color:#fff}
+
+/* header claro e enxuto */
+header{background:rgba(250,249,246,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--linha-fraca);color:var(--ink)}
+header.rolado{box-shadow:0 6px 24px rgba(29,53,87,.06)}
+.logo-ed{filter:brightness(.82) saturate(1.05)}
+.marca-texto{color:var(--navy);border-left-color:var(--linha)}
+.marca-texto small{color:var(--muted)}
+nav a{color:var(--texto2);opacity:1}
+nav a:hover{color:var(--navy)}
+nav a::after{background:var(--gold)}
+.btn-topo-link{color:var(--navy);border-color:#d8d2c2;background:#fff}
+.btn-topo-link:hover{border-color:var(--gold);color:var(--navy);background:#fbf7ec}
+#btn-menu{border-color:#d8d2c2;background:#fff}
+#btn-menu span{background:var(--navy)}
+
+/* hero claro e limpo */
+.hero{background:linear-gradient(180deg,#fbfaf7 0%,#f7f4ec 78%,var(--bg) 100%);color:var(--ink);
+  padding-top:158px}
+.hero-veu{background:radial-gradient(760px 420px at 18% 28%,rgba(176,141,79,.07),transparent 70%)}
+.hero::before{background:linear-gradient(180deg,transparent,var(--bg))}
+.hero-linhas{color:var(--gold);opacity:.22}
+.hero-icone{color:var(--gold);opacity:.85;filter:none}
+.hero-kicker{color:#8a6d35}
+.hero-kicker::before{background:var(--gold)}
+.hero h1{color:var(--navy);font-weight:400}
+.hero-sub{color:var(--texto2)}
+.hero-nome{color:var(--ink)}
+.hero-nome span{color:#8a6d35}
+.hero-acoes .btn-whats{background:var(--navy);color:#fff;box-shadow:none}
+.hero-acoes .btn-whats:hover{background:var(--navy2);box-shadow:0 12px 28px rgba(29,53,87,.16)}
+.hero-acoes .btn-whats svg{fill:#fff}
+.hero-acoes .btn-claro{border-color:#d8d2c2;color:var(--navy);background:rgba(255,255,255,.6)}
+.hero-acoes .btn-claro:hover{border-color:var(--gold);color:var(--navy);background:#fbf7ec}
+.selos{border-top-color:var(--linha)}
+.selos li+li{border-left-color:var(--linha-fraca)}
+.selos strong{color:var(--navy)}
+.selos span{color:var(--muted)}
+
+/* seções leves, fios finos, quase sem sombra */
+.secao h2{color:var(--navy);font-weight:400}
+.kicker{color:#8a6d35}
+.intro{color:var(--muted)}
+.secao-balanca{color:var(--gold);filter:none;width:64px}
+.faixa{background:#fff}
+.card{background:#fff;border:1px solid var(--linha-fraca);border-top:2px solid #e3d5b3;
+  color:var(--ink);border-radius:14px;box-shadow:none;padding:32px 28px}
+.card:hover{border-color:#ddd2b8;box-shadow:0 16px 36px rgba(29,53,87,.07);transform:translateY(-4px)}
+.card .coluna{color:var(--gold)}
+.card .num{color:var(--gold)}
+.card .categoria{color:var(--muted)}
+.card h3{color:var(--navy);font-weight:400}
+.card p{color:var(--muted)}
+.card .para-quem{color:var(--ink)}
+.card a{background:#fff;color:var(--navy);border:1px solid #d8d2c2;border-radius:999px}
+.card a:hover{background:#fbf7ec;color:var(--navy);border-color:var(--gold);box-shadow:none}
+.faixa-imagem img{border:1px solid var(--linha-fraca);box-shadow:none;border-radius:16px;
+  filter:brightness(1.07) saturate(.92)}
+
+/* como funciona: faixa clara, foto suave ao fundo */
+#como-funciona{background:linear-gradient(90deg,rgba(250,249,246,.97),rgba(250,249,246,.93) 55%,rgba(247,244,236,.96)),
+  url('../img/fundo-como-funciona.jpg?v=15') center/cover;color:var(--ink)}
+#como-funciona .kicker{color:#8a6d35}
+.passos li{background:rgba(255,255,255,.82);border:1px solid var(--linha-fraca);border-radius:14px}
+.passos li:hover{background:#fff;transform:translateY(-4px)}
+.passos li::before{color:var(--gold)}
+.passos strong{color:var(--navy);font-weight:400}
+.passos span{color:var(--muted)}
+
+/* sobre e trajetória */
+.sobre-foto::before{border-color:#ddd2b8;border-radius:18px}
+.sobre-foto img{border-radius:16px;box-shadow:0 18px 40px rgba(29,53,87,.10)}
+.oab{color:#8a6d35}
+.sobre p{color:var(--texto2)}
+.sobre-destaque{color:var(--navy)!important}
+.sobre-lista li{border-left:2px solid #e3d5b3}
+.sobre-lista strong{color:var(--navy);font-weight:400}
+.btn-instagram{background:#fff;color:var(--navy);border:1px solid var(--linha)}
+.btn-instagram:hover{background:#fbf7ec;box-shadow:0 12px 28px rgba(29,53,87,.08)}
+.trajetoria{border-top-color:var(--linha)}
+.trajetoria-cabeca h3{color:var(--navy);font-weight:400}
+.trajetoria-cabeca p:last-child{color:var(--muted)}
+.trajetoria-bloco{background:#fff;border:1px solid var(--linha-fraca);border-top:2px solid #e3d5b3;
+  border-radius:14px;box-shadow:none}
+.trajetoria-bloco>h4,.areas-interesse h4{color:#8a6d35}
+.linha-tempo li,.formacao-lista li{border-bottom-color:var(--linha-fraca)}
+.linha-tempo li>span{color:#8a6d35}
+.linha-tempo strong,.formacao-lista strong{color:var(--navy);font-weight:400}
+.areas-interesse{border-top-color:var(--linha-fraca)}
+.areas-interesse li{background:#f7f2e4;border-color:#e7dcbf;color:var(--navy)}
+
+/* dúvidas */
+.faixa .faq details,.faq details{background:#fff;border:1px solid var(--linha-fraca);border-radius:12px}
+.faq details:hover,.faq details[open]{border-color:#ddd2b8;box-shadow:none}
+.faq summary{color:var(--navy);font-weight:400}
+.faq summary::after{color:var(--gold)}
+.faq p{color:var(--muted)}
+
+/* contato e formulário claros */
+.cartao img{border:1px solid var(--linha-fraca);box-shadow:0 16px 36px rgba(29,53,87,.10);border-radius:12px}
+.contato-direto{color:var(--texto2)}
+.contato-direto a{color:var(--navy)}
+form{background:#fff;border:1px solid var(--linha);border-radius:16px;color:var(--ink);
+  box-shadow:0 18px 44px rgba(29,53,87,.07)}
+.form-cabeca{border-bottom-color:var(--linha-fraca)}
+.form-kicker{color:#8a6d35}
+.form-cabeca h3{color:var(--navy);font-weight:400}
+.form-cabeca p:last-child{color:var(--muted)}
+form label>span{color:var(--muted)}
+form input,form select,form textarea{background:#fdfcfa;border:1px solid #ddd8ca;color:var(--ink);border-radius:10px}
+form input::placeholder,form textarea::placeholder{color:#9aa3b2}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(176,141,79,.18);background:#fff}
+form .btn-whats{background:var(--navy);color:#fff}
+form .btn-whats:hover{background:var(--navy2);box-shadow:0 12px 28px rgba(29,53,87,.16)}
+.form-nota{color:var(--muted)}
+
+/* rodapé claro */
+footer{background:#f4f1ea;color:var(--texto2);border-top:1px solid var(--linha-fraca)}
+.footer-balanca{color:var(--gold);filter:none;width:56px}
+.logo-footer{filter:brightness(.82) saturate(1.05)}
+.footer-nome{color:var(--navy);font-weight:400}
+.footer-sub{color:var(--muted)}
+.footer-bloco h3{color:#8a6d35}
+footer a{color:var(--navy)}
+.credito{border-top-color:var(--linha-fraca);color:var(--muted)}
+.flutuante{box-shadow:0 10px 26px rgba(29,53,87,.18)}
+
+@media(max-width:900px){
+  nav{background:rgba(250,249,246,.98);border-bottom-color:var(--linha-fraca)}
+  .hero{padding-top:118px}
+  .hero-icone{top:104px}
+  .selos li+li{border-top-color:var(--linha-fraca)}
+  .card{padding:28px 24px}
+  .trajetoria-bloco{padding:24px 22px}
+}
