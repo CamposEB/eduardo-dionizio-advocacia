@@ -296,3 +296,37 @@ form input:focus-visible,form select:focus-visible,form textarea:focus-visible{o
   .footer-grid{grid-template-columns:1fr;gap:34px}
 }
 .flutuante.oculto-inicio{opacity:0;pointer-events:none;transform:translateY(16px) scale(.9)}
+
+/* ===== v7: foto e trajetória reais do Eduardo ===== */
+.sobre{align-items:start}
+.sobre-foto{position:relative}
+.sobre-foto img{object-position:center 18%}
+.trajetoria{grid-column:1/-1;margin-top:30px;padding-top:58px;border-top:1px solid rgba(154,122,46,.35)}
+.trajetoria-cabeca{max-width:760px;margin-bottom:34px}
+.trajetoria-cabeca h3{font-size:clamp(27px,3.2vw,38px);line-height:1.15;margin:10px 0 14px;color:var(--navy2)}
+.trajetoria-cabeca p:last-child{color:#4b5870;font-size:16.5px;line-height:1.65}
+.trajetoria-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+.trajetoria-bloco{background:rgba(255,255,255,.72);border:1px solid #e7e0cf;border-top:3px solid var(--gold);border-radius:18px;padding:30px;box-shadow:0 18px 42px rgba(5,18,42,.07)}
+.trajetoria-bloco>h4,.areas-interesse h4{font-family:var(--sans);font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:#8a6d24;margin-bottom:12px}
+.linha-tempo{list-style:none;padding:0;margin:0}
+.linha-tempo li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid #e9e2d2}
+.linha-tempo li:last-child{border-bottom:0;padding-bottom:2px}
+.linha-tempo li>span{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.4px;color:#8a6d24;padding-top:3px;white-space:nowrap}
+.linha-tempo strong{display:block;font-size:17px;line-height:1.35;color:var(--navy2);margin-bottom:3px}
+.linha-tempo p{font-size:14.5px!important;line-height:1.5;margin:0!important;color:var(--muted)!important}
+.formacao-lista{list-style:none;padding:0;margin:0}
+.formacao-lista li{padding:15px 0;border-bottom:1px solid #e9e2d2}
+.formacao-lista li:last-child{border-bottom:0}
+.formacao-lista strong{display:block;font-size:16.5px;line-height:1.4;color:var(--navy2);margin-bottom:3px}
+.formacao-lista span{display:block;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.areas-interesse{margin-top:24px;padding-top:24px;border-top:1px solid rgba(154,122,46,.3)}
+.areas-interesse ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+.areas-interesse li{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--navy2);background:#f3ead2;border:1px solid #dfcf9f;border-radius:999px;padding:8px 13px}
+@media(max-width:900px){
+  .sobre-foto{position:relative;top:auto}
+  .trajetoria{margin-top:6px;padding-top:44px}
+  .trajetoria-grid{grid-template-columns:1fr;gap:20px}
+  .trajetoria-bloco{padding:24px 22px}
+  .linha-tempo li{grid-template-columns:82px 1fr;gap:14px}
+  .linha-tempo li>span{font-size:12px}
+}
