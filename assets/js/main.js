@@ -7,7 +7,7 @@ const areas = [
 ];
 document.getElementById('cards-areas').innerHTML = areas.map((a, i) => `
   <article class="card reveal" style="--i:${i}">
-    <span class="num">0${i + 1}</span><span class="categoria">${a[1]}</span><h3>${a[0]}</h3><p>${a[2]}</p>
+    <svg class="coluna" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 14h48M14 14l4-7h28l4 7M14 50h36M10 57h44M18 22v22M27 22v22M37 22v22M46 22v22"/></g></svg><span class="num">0${i + 1}</span><span class="categoria">${a[1]}</span><h3>${a[0]}</h3><p>${a[2]}</p>
     <p class="para-quem"><strong>Para quem:</strong> ${a[3]}</p>
     <a target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Eduardo! Vim pelo site e quero falar sobre ' + a[0] + '.')}">Falar sobre ${a[0]} →</a>
   </article>`).join('');
@@ -70,3 +70,11 @@ addEventListener('scroll', () => {
   topo.classList.toggle('rolado', y > 24);
   ultimoY = y;
 }, { passive: true });
+
+
+const heroBg = document.querySelector('.hero-bg');
+if (heroBg && !reduzMovimento) {
+  addEventListener('scroll', () => {
+    if (scrollY < innerHeight) heroBg.style.translate = `0 ${scrollY * 0.12}px`;
+  }, { passive: true });
+}
