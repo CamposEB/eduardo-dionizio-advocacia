@@ -543,7 +543,7 @@ footer a{color:var(--gold-claro)}
   .btn-topo-link{display:none}
   nav{background:var(--fundo);border-bottom:1px solid var(--linha-fraca);padding:22px 20px;gap:20px}
   .hero{padding:132px 22px 0;min-height:100svh}
-  .hero-logo-grande{top:104px;right:-14px;width:196px;opacity:.95}
+  .hero-logo-grande{top:158px;right:-2px;width:164px;opacity:.95}
   .hero-linhas{height:240px;opacity:.3}
   .hero-kicker{font-size:10.5px;letter-spacing:2.8px;max-width:78%}
   .hero-kicker::before{width:30px}
