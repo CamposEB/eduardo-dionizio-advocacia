@@ -331,4 +331,182 @@ form input:focus-visible,form select:focus-visible,form textarea:focus-visible{o
   .linha-tempo li>span{font-size:12px}
 }
 
-/* ===== v10: retorno ao visual anterior (v7), a pedido do Campos ===== */
+/* ===== v11: híbrido a pedido do Campos — topo (header e hero) no visual
+   anterior aprovado; restante do site no visual refinado ===== */
+:root{
+  --fundo:#040d1a; --fundo2:#071426; --fundo3:#0a1a30;
+  --linha:rgba(227,197,124,.22); --linha-fraca:rgba(227,197,124,.13);
+  --texto:#eef1f6; --texto2:#b7c2d4; --texto3:#8fa0b8;
+  --gold-claro:#e8d29a;
+}
+body{background:var(--fundo);color:var(--texto);font-family:var(--sans);font-weight:400;line-height:1.7}
+h2,h3,.footer-nome,.form-cabeca h3,.trajetoria-cabeca h3,.card h3,.passos strong,.faq summary{
+  font-family:var(--serif);font-weight:400;letter-spacing:.005em}
+::selection{background:var(--gold);color:var(--fundo)}
+
+/* --- botões largos, quadrados, dourado sólido / vazado --- */
+form .btn-whats{background:linear-gradient(180deg,var(--gold-claro),var(--gold2));color:#141005;
+  font-weight:700;font-size:15px;letter-spacing:.01em;padding:18px 34px;border-radius:2px;min-width:300px}
+form .btn-whats:hover{background:var(--gold-claro);box-shadow:0 14px 34px rgba(201,162,75,.22);transform:translateY(-1px)}
+form .btn-whats svg{fill:#141005;width:18px;height:18px}
+.btn-instagram{background:transparent;border:1px solid var(--linha);border-radius:2px;color:var(--texto);
+  font-weight:400;padding:13px 22px 13px 15px}
+.btn-instagram:hover{background:rgba(201,162,75,.08);box-shadow:none;transform:translateY(-1px)}
+
+/* --- seções: respiro e fios finos --- */
+.secao{padding:110px 5vw}
+.secao h2{font-size:clamp(34px,4vw,52px);line-height:1.14;margin:22px 0 20px;max-width:860px;color:#fff}
+.intro{color:var(--texto2);font-size:16.5px;line-height:1.75;max-width:680px;margin-bottom:52px}
+.faixa{background:var(--fundo2)}
+#como-funciona{background:var(--fundo2)}
+.secao-balanca,.footer-balanca{display:none}
+.faixa-imagem img{border-radius:2px;border:1px solid var(--linha-fraca);box-shadow:none;
+  height:clamp(200px,30vw,360px);filter:saturate(.85)}
+.faixa-imagem:hover img{transform:none}
+
+/* áreas: linhas finas, sem card pesado */
+.cards{gap:0;border-top:1px solid var(--linha)}
+.card{background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0;
+  padding:38px 30px 38px 0;box-shadow:none;gap:10px}
+.card:hover{transform:none;box-shadow:none;border-color:var(--linha);background:rgba(201,162,75,.03)}
+.card .coluna{display:none}
+.card .num{color:var(--gold2);font-weight:400;letter-spacing:3px;font-size:13px}
+.card .categoria{color:var(--texto3);letter-spacing:2.6px;font-size:10.5px}
+.card h3{font-size:27px;line-height:1.2;color:#fff;margin:4px 0 2px}
+.card p{color:var(--texto2);font-size:15px;line-height:1.7}
+.card .para-quem{color:var(--texto);font-size:14px}
+.card .para-quem strong{color:var(--gold-claro);font-weight:700}
+.card a{align-self:stretch;text-align:center;background:transparent;color:var(--gold-claro);
+  border:1px solid var(--linha);border-radius:2px;padding:14px 16px;font-weight:400;font-size:14px;margin-top:10px}
+.card a:hover{background:rgba(201,162,75,.1);color:#fff;border-color:var(--gold2);transform:none;box-shadow:none}
+@media(min-width:901px){
+  .cards{grid-template-columns:1fr 1fr}
+  .card:nth-child(odd){border-right:1px solid var(--linha);padding-right:44px}
+  .card:nth-child(even){padding-left:44px}
+}
+
+/* como funciona: passos em fios */
+.passos{gap:0;border-top:1px solid var(--linha)}
+.passos li{background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0;padding:34px 28px 34px 0}
+.passos li:hover{transform:none;background:rgba(201,162,75,.03)}
+.passos li::before{color:var(--gold2);font-weight:400;letter-spacing:3px;font-size:13px;margin-bottom:16px}
+.passos strong{font-size:23px;color:#fff;margin-bottom:8px}
+.passos span{color:var(--texto2);font-size:15px;line-height:1.7}
+@media(min-width:901px){
+  .passos{grid-template-columns:1fr 1fr}
+  .passos li:nth-child(odd){border-right:1px solid var(--linha);padding-right:44px}
+  .passos li:nth-child(even){padding-left:44px}
+}
+
+/* sobre */
+.sobre{gap:64px}
+.sobre-foto::before{inset:16px -16px -16px 16px;border:1px solid var(--linha);border-radius:2px}
+.sobre-foto img{border-radius:2px;box-shadow:none}
+.oab{color:var(--gold2);font-weight:400;letter-spacing:2.6px;font-size:12px;text-transform:uppercase}
+.sobre p{color:var(--texto2);font-size:16px;line-height:1.8}
+.sobre-destaque{font-family:var(--serif);font-size:23px!important;color:#fff!important;line-height:1.45!important}
+.sobre-lista{gap:0;margin:34px 0;border-top:1px solid var(--linha)}
+.sobre-lista li{border-left:0;border-bottom:1px solid var(--linha);padding:20px 24px 20px 0}
+.sobre-lista strong{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.sobre-lista span{color:var(--texto3);font-size:14px;line-height:1.65}
+@media(min-width:901px){
+  .sobre-lista li:nth-child(odd){border-right:1px solid var(--linha);padding-right:32px}
+  .sobre-lista li:nth-child(even){padding-left:32px}
+}
+.trajetoria{border-top:1px solid var(--linha);padding-top:64px}
+.trajetoria-cabeca h3{color:#fff}
+.trajetoria-cabeca p:last-child{color:var(--texto2)}
+.trajetoria-grid{gap:0;border-top:1px solid var(--linha)}
+.trajetoria-bloco{background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0;
+  box-shadow:none;padding:36px 40px 36px 0}
+.trajetoria-bloco>h4,.areas-interesse h4{color:var(--gold2);font-weight:400;letter-spacing:3px}
+.linha-tempo li{border-bottom:1px solid var(--linha-fraca)}
+.linha-tempo li>span{color:var(--gold2);font-weight:400}
+.linha-tempo strong{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.linha-tempo p{color:var(--texto3)!important}
+.formacao-lista li{border-bottom:1px solid var(--linha-fraca)}
+.formacao-lista strong{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.formacao-lista span{color:var(--texto3)}
+.areas-interesse{border-top:1px solid var(--linha-fraca)}
+.areas-interesse li{background:transparent;border:1px solid var(--linha);border-radius:2px;
+  color:var(--texto);font-weight:400;font-size:13px;padding:9px 14px}
+@media(min-width:901px){
+  .trajetoria-bloco:first-child{border-right:1px solid var(--linha);padding-right:48px}
+  .trajetoria-bloco:last-child{padding-left:48px}
+}
+
+/* dúvidas: fios, sem caixa */
+.faq{border-top:1px solid var(--linha)}
+.faq details,.faixa .faq details{background:transparent;border:0;border-bottom:1px solid var(--linha);
+  border-radius:0;padding:0;margin:0}
+.faq details:hover,.faq details[open]{border-color:var(--linha);box-shadow:none}
+.faq summary{font-size:21px;padding:24px 0;color:#fff}
+.faq summary::after{color:var(--gold2);font-weight:400}
+.faq p{color:var(--texto2);padding:0 0 26px;max-width:760px;line-height:1.75}
+
+/* contato e formulário */
+.contato-grid{column-gap:64px}
+.cartao img{border-radius:2px;border:1px solid var(--linha-fraca);box-shadow:none}
+.cartao img:hover{transform:none;box-shadow:none}
+.contato-direto{color:var(--texto2);line-height:2}
+.contato-direto a{color:var(--gold-claro);font-weight:400}
+form{background:transparent;border:1px solid var(--linha);border-radius:2px;box-shadow:none;padding:42px 40px}
+.form-cabeca{border-bottom:1px solid var(--linha-fraca)}
+.form-kicker{color:var(--gold2);font-weight:400;letter-spacing:3.4px}
+.form-cabeca h3{font-size:30px;color:#fff}
+.form-cabeca p:last-child{color:var(--texto2)}
+form label>span{color:var(--texto2);font-weight:400;letter-spacing:2.2px;font-size:11px}
+form input,form select,form textarea{background:rgba(255,255,255,.03);border:1px solid var(--linha);
+  border-radius:2px;color:#fff;padding:16px}
+form input::placeholder,form textarea::placeholder{color:var(--texto3)}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--gold2);
+  box-shadow:0 0 0 1px rgba(201,162,75,.45);background:rgba(255,255,255,.05)}
+form .btn-whats{width:100%;min-width:0;padding:18px}
+.form-nota{color:var(--texto3)}
+
+/* rodapé */
+footer{background:var(--fundo);border-top:1px solid var(--linha-fraca);padding:72px 5vw 40px;color:var(--texto2)}
+.footer-grid{text-align:left;gap:48px}
+.logo-footer{height:64px;margin:0 0 16px}
+.footer-nome{font-size:23px;letter-spacing:.01em;text-transform:none;color:#fff}
+.footer-sub{letter-spacing:3px;color:var(--texto3)}
+.footer-bloco h3{color:var(--gold2);font-weight:400;letter-spacing:3.4px}
+footer a{color:var(--gold-claro)}
+.credito{border-top:1px solid var(--linha-fraca);color:var(--texto3)}
+
+/* flutuante discreto, padrão da referência */
+.flutuante{width:auto;height:auto;border-radius:999px;background:linear-gradient(180deg,var(--gold-claro),var(--gold2));
+  color:#141005;font-family:var(--sans);font-weight:700;font-size:15px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;padding:15px 26px;right:22px;bottom:22px;
+  box-shadow:0 16px 38px rgba(0,0,0,.45)}
+.flutuante:hover{transform:translateY(-2px)}
+.flutuante-ponto{width:9px;height:9px;border-radius:50%;background:#141005;flex:none}
+
+@media(max-width:900px){
+  .secao{padding:76px 22px}
+  .secao h2{font-size:clamp(31px,8.6vw,40px)}
+  .intro{margin-bottom:40px}
+  .card{padding:32px 0}
+  .passos li{padding:30px 0}
+  .sobre{gap:44px}
+  .sobre-foto{max-width:262px;margin:0}
+  .sobre-lista{grid-template-columns:1fr}
+  .trajetoria-bloco{padding:32px 0}
+  .faq summary{font-size:19px;padding:21px 0}
+  form{padding:34px 24px}
+  .footer-grid{gap:38px}
+  .flutuante{right:16px;bottom:16px;padding:14px 22px;font-size:14.5px}
+}
+.sobre .kicker,.trajetoria .kicker{color:var(--gold2)}
+
+/* rótulos das seções no padrão refinado (o do hero segue o anterior) */
+.kicker{display:flex;align-items:center;gap:16px;font-family:var(--sans);font-size:11.5px;
+  letter-spacing:3.6px;text-transform:uppercase;color:var(--gold2);font-weight:400;line-height:1.7}
+.kicker::before{content:'';width:44px;height:1px;background:var(--gold);flex:none}
+
+/* --- topo anterior preservado sobre os globais refinados --- */
+.hero{font-family:var(--serif);line-height:1.65}
+.hero h1,.hero-nome{font-family:var(--display);font-weight:600}
+/* transição natural do hero azul-marinho para o fundo escuro do restante */
+.hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:150px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--fundo))}
