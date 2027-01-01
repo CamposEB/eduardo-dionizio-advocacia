@@ -616,3 +616,143 @@ footer a{color:var(--navy)}
   .card{padding:28px 24px}
   .trajetoria-bloco{padding:24px 22px}
 }
+
+
+/* ===== v16: equilíbrio de cores (Campos achou branco demais) =====
+   Minimalista e moderno como o Eduardo pediu, mas sem branco predominante:
+   bege, areia e cinza-azulado claro alternando as seções, azul-marinho
+   moderno com mais presença e dourado discreto nos fios. Nada pesado. */
+:root{
+  --bg:#ece2d0; --card:#fbf7ee; --ink:#243044; --muted:#505c6e;
+  --navy:#17365f; --navy2:#1e4577; --navy3:#2a578f;
+  --gold:#a9823f; --gold2:#b8934f; --gold-claro:#cdb075;
+  --linha:#d8c9a8; --linha-fraca:#e0d3b8;
+  --texto:#243044; --texto2:#43506a; --texto3:#5d6a80;
+  --fundo:#ece2d0; --fundo2:#e6dbc6; --fundo3:#dde4ea;
+}
+body{background:var(--bg);color:var(--ink)}
+::selection{background:#e2cf9e;color:var(--navy)}
+.pular{background:var(--navy)}
+
+/* header em areia suave */
+header{background:rgba(236,226,208,.94);border-bottom:1px solid var(--linha)}
+header.rolado{box-shadow:0 8px 26px rgba(23,54,95,.10)}
+.marca-texto{color:var(--navy);border-left-color:var(--linha)}
+.marca-texto small{color:#6b5a38}
+nav a{color:var(--texto2)}
+.btn-topo-link{color:var(--navy);border-color:#c9b98f;background:#f6efe0}
+.btn-topo-link:hover{border-color:var(--gold);background:#f1e6cd}
+#btn-menu{border-color:#c9b98f;background:#f6efe0}
+
+/* topo com fundo suave colorido: areia dourada encontrando o cinza-azulado */
+.hero{background:linear-gradient(128deg,#e9dec7 0%,#e7dfcd 42%,#d9e1e8 100%);color:var(--ink)}
+.hero-veu{background:radial-gradient(780px 440px at 16% 26%,rgba(169,130,63,.14),transparent 70%),
+  radial-gradient(680px 420px at 88% 12%,rgba(23,54,95,.10),transparent 72%)}
+.hero::before{background:linear-gradient(180deg,transparent,var(--bg))}
+.hero-linhas{color:var(--gold);opacity:.30}
+.hero-icone{color:#97742f;opacity:.92}
+.hero-kicker{color:#7d5f27}
+.hero h1{color:var(--navy)}
+.hero-sub{color:var(--texto2)}
+.hero-nome span{color:#7d5f27}
+.hero-acoes .btn-whats{background:var(--navy);box-shadow:0 14px 30px rgba(23,54,95,.22)}
+.hero-acoes .btn-whats:hover{background:var(--navy2);box-shadow:0 16px 34px rgba(23,54,95,.26)}
+.hero-acoes .btn-claro{border-color:#bfae87;color:var(--navy);background:rgba(251,247,238,.55)}
+.hero-acoes .btn-claro:hover{border-color:var(--gold);background:#f6efe0}
+.selos{border-top-color:#cdbd97}
+.selos li+li{border-left-color:#d8c9a8}
+.selos strong{color:var(--navy)}
+.selos span{color:#556176}
+
+/* áreas sobre areia: cards em bege claro, sem sumir no fundo */
+.secao h2{color:var(--navy)}
+.kicker{color:#7d5f27}
+.intro{color:#4c586c}
+.secao-balanca{color:#97742f}
+.faixa{background:#dde4ea}
+.card{background:linear-gradient(180deg,#fdfaf3,#f8f1e1);border:1px solid #d9c9a6;
+  border-top:3px solid var(--gold2);box-shadow:0 14px 34px rgba(23,54,95,.10)}
+.card:hover{border-color:#c9b98f;box-shadow:0 20px 42px rgba(23,54,95,.14)}
+.card .coluna,.card .num{color:#97742f}
+.card .categoria{color:#6d7789}
+.card h3{color:var(--navy)}
+.card p{color:#505c6e}
+.card a{background:#f3ead4;color:var(--navy);border:1px solid #cdbd97}
+.card a:hover{background:#ecdfc2;border-color:var(--gold)}
+.faixa-imagem img{border:1px solid #cdbd97;box-shadow:0 20px 44px rgba(23,54,95,.16);
+  filter:brightness(1.02) saturate(.98)}
+
+/* como funciona: cinza-azulado claro com a foto suave ao fundo */
+#como-funciona{background:linear-gradient(90deg,rgba(219,226,234,.96),rgba(219,226,234,.90) 55%,rgba(211,220,229,.95)),
+  url('../img/fundo-como-funciona.jpg?v=17') center/cover;color:var(--ink)}
+#como-funciona .kicker{color:#7d5f27}
+.passos li{background:rgba(248,244,236,.90);border:1px solid #c3cdd8;
+  box-shadow:0 12px 30px rgba(23,54,95,.09)}
+.passos li:hover{background:#fbf7ee}
+.passos li::before{color:#97742f}
+.passos strong{color:var(--navy)}
+.passos span{color:#505c6e}
+
+/* sobre e trajetória sobre areia */
+.sobre-foto::before{border-color:#c9b98f}
+.sobre-foto img{box-shadow:0 20px 44px rgba(23,54,95,.18)}
+.oab{color:#7d5f27}
+.sobre p{color:#43506a}
+.sobre-destaque{color:var(--navy)!important}
+.sobre-lista li{border-left-color:var(--gold2)}
+.sobre-lista strong{color:var(--navy)}
+.btn-instagram{background:#f6efe0;color:var(--navy);border-color:#cdbd97}
+.btn-instagram:hover{background:#f1e6cd;box-shadow:0 12px 28px rgba(23,54,95,.12)}
+.trajetoria{border-top-color:#cdbd97}
+.trajetoria-cabeca h3{color:var(--navy)}
+.trajetoria-cabeca p:last-child{color:#4c586c}
+.trajetoria-bloco{background:linear-gradient(180deg,#fdfaf3,#f8f1e1);border:1px solid #d9c9a6;
+  border-top:3px solid var(--gold2);box-shadow:0 14px 34px rgba(23,54,95,.09)}
+.trajetoria-bloco>h4,.areas-interesse h4{color:#7d5f27}
+.linha-tempo li,.formacao-lista li{border-bottom-color:#e3d7ba}
+.linha-tempo li>span{color:#7d5f27}
+.linha-tempo strong,.formacao-lista strong{color:var(--navy)}
+.areas-interesse{border-top-color:#e0d3b8}
+.areas-interesse li{background:#f0e4c8;border-color:#d8c9a8;color:var(--navy)}
+
+/* dúvidas em cinza-azulado, caixas em bege claro */
+.faixa .faq details,.faq details{background:linear-gradient(180deg,#fdfaf3,#f8f1e1);
+  border:1px solid #c3cdd8;box-shadow:0 10px 26px rgba(23,54,95,.07)}
+.faq details:hover,.faq details[open]{border-color:#bfae87;box-shadow:0 14px 32px rgba(23,54,95,.10)}
+.faq summary{color:var(--navy)}
+.faq summary::after{color:#97742f}
+.faq p{color:#505c6e}
+
+/* contato sobre areia, formulário em bege com presença */
+.cartao img{border:1px solid #cdbd97;box-shadow:0 18px 40px rgba(23,54,95,.16)}
+.contato-direto{color:#43506a}
+.contato-direto a{color:var(--navy)}
+form{background:linear-gradient(180deg,#fdfaf3,#f6efe0);border:1px solid #cdbd97;
+  box-shadow:0 22px 48px rgba(23,54,95,.13)}
+.form-cabeca{border-bottom-color:#e0d3b8}
+.form-kicker{color:#7d5f27}
+.form-cabeca h3{color:var(--navy)}
+.form-cabeca p:last-child{color:#505c6e}
+form label>span{color:#6b5a38}
+form input,form select,form textarea{background:#fffcf5;border:1px solid #cbbd9d;color:var(--ink)}
+form input::placeholder,form textarea::placeholder{color:#8b93a3}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(169,130,63,.22);background:#fffdf8}
+form .btn-whats{background:var(--navy);box-shadow:0 14px 30px rgba(23,54,95,.20)}
+form .btn-whats:hover{background:var(--navy2)}
+.form-nota{color:#5d6a80}
+
+/* rodapé em cinza-azulado mais presente, sem bloco pesado */
+footer{background:#d3dce5;color:#43506a;border-top:1px solid #bcc9d6}
+.footer-balanca{color:#97742f}
+.footer-nome{color:var(--navy)}
+.footer-sub{color:#5d6a80}
+.footer-bloco h3{color:#7d5f27}
+footer a{color:var(--navy)}
+.credito{border-top-color:#bcc9d6;color:#5d6a80}
+.flutuante{box-shadow:0 12px 28px rgba(23,54,95,.24)}
+
+@media(max-width:900px){
+  nav{background:rgba(236,226,208,.98);border-bottom-color:var(--linha)}
+  .selos li+li{border-top-color:#d8c9a8}
+}
