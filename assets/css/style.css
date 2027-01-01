@@ -153,47 +153,62 @@ footer a:hover{text-decoration:underline}
   .reveal{opacity:1;transform:none}
 }
 
+
 /* Segunda referência: hero clássico em tela cheia, balança dourada e cards escuros */
-.hero{position:relative;min-height:100svh;padding:150px 5vw 72px;display:flex;align-items:center;isolation:isolate;background:var(--navy)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 22%;z-index:-3;transform:scale(1.08);animation:heroZoom 18s ease-out both;will-change:transform}
-.hero-veu{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,26,.97) 0%,rgba(3,10,26,.9) 42%,rgba(3,10,26,.48) 72%,rgba(3,10,26,.28) 100%),linear-gradient(0deg,rgba(3,10,26,.88),transparent 42%,rgba(3,10,26,.35));}
-.hero::after{content:'';position:absolute;inset:18px;border:1px solid rgba(227,197,124,.28);pointer-events:none;z-index:-1}
+.hero{position:relative;min-height:100svh;padding:150px 5vw 72px;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(900px 620px at 88% 18%,#17345f 0,var(--navy) 62%)}
+/* A foto real ocupa toda a altura à direita; a máscara dissolve a borda no azul-marinho
+   em vez de emoldurar a imagem, mantendo o rosto inteiro e legível. */
+.hero-bg{position:absolute;top:0;right:0;width:min(54vw,790px);height:100%;object-fit:cover;object-position:50% 16%;z-index:-3;transform:scale(1.05);animation:heroZoom 18s ease-out both;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 100%)}
+.hero-veu{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,10,26,.99) 0%,rgba(3,10,26,.96) 38%,rgba(3,10,26,.68) 58%,rgba(3,10,26,.18) 82%,rgba(3,10,26,.34) 100%),linear-gradient(0deg,rgba(3,10,26,.92),transparent 38%,rgba(3,10,26,.28))}
+.hero::after{content:'';position:absolute;inset:18px;border:1px solid rgba(227,197,124,.3);pointer-events:none;z-index:-1}
 .hero-inner{display:block;max-width:1180px;width:100%}
-.hero-texto{max-width:760px;text-align:left}
-.hero-balanca{color:var(--gold2);width:92px;margin-bottom:22px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45));animation:balancaFlutua 5s ease-in-out infinite}
+.hero-texto{max-width:700px;text-align:left}
+.hero-balanca{color:var(--gold2);width:96px;margin-bottom:20px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));animation:balancaFlutua 5s ease-in-out infinite}
 .balanca{width:100%;height:auto;display:block}
-.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.02em;text-shadow:0 12px 36px rgba(0,0,0,.45)}
-.hero-sub{font-size:clamp(17px,2vw,21px)}
+.hero h1{font-size:clamp(42px,5.4vw,68px);letter-spacing:-.02em;text-shadow:0 12px 36px rgba(0,0,0,.5)}
+.hero-sub{font-size:clamp(17px,2vw,21px);max-width:600px}
+.hero-nome span{white-space:nowrap}
 .hero .reveal{transition-delay:calc(var(--i,0)*110ms)}
 .hero-texto>*:nth-child(2){--i:1}.hero-texto>*:nth-child(3){--i:2}.hero-texto>*:nth-child(4){--i:3}.hero-texto>*:nth-child(5){--i:4}.hero-texto>*:nth-child(6){--i:5}.hero-texto>*:nth-child(7){--i:6}
-.selos{background:rgba(5,18,42,.48);backdrop-filter:blur(10px);padding:24px;border:1px solid rgba(227,197,124,.28);border-radius:18px}
+.selos{background:rgba(5,18,42,.55);backdrop-filter:blur(10px);padding:24px;border:1px solid rgba(227,197,124,.3);border-radius:18px}
 .hero-rolar{position:absolute;left:50%;bottom:24px;width:28px;height:44px;border:1.5px solid rgba(227,197,124,.75);border-radius:999px;transform:translateX(-50%)}
 .hero-rolar span{display:block;width:5px;height:9px;border-radius:99px;background:var(--gold2);margin:8px auto;animation:rolar 1.8s ease-in-out infinite}
-@keyframes heroZoom{from{transform:scale(1.16) translateY(-1.5%)}to{transform:scale(1.06) translateY(0)}}
+@keyframes heroZoom{from{transform:scale(1.12) translateY(-1.2%)}to{transform:scale(1.04) translateY(0)}}
 @keyframes balancaFlutua{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-7px) rotate(.4deg)}}
 @keyframes rolar{0%{opacity:0;transform:translateY(0)}35%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
-.secao-balanca{width:72px;color:#9a7a2e;margin-bottom:18px}
-.card{background:linear-gradient(165deg,#10284d,var(--navy));border-color:rgba(201,162,75,.45);color:#fff;border-radius:8px;padding:34px 30px;box-shadow:0 18px 42px rgba(5,18,42,.16)}
-.card:hover{border-color:var(--gold);box-shadow:0 28px 54px rgba(5,18,42,.28)}
-.card .coluna{width:42px;color:var(--gold2);transition:transform .35s ease}
+.secao-balanca{width:84px;color:#9a7a2e;margin-bottom:18px;filter:drop-shadow(0 6px 14px rgba(5,18,42,.16))}
+.card{background:linear-gradient(165deg,#10284d,var(--navy));border-color:rgba(201,162,75,.5);color:#fff;border-radius:8px;padding:34px 30px;box-shadow:0 18px 42px rgba(5,18,42,.18)}
+.card:hover{border-color:var(--gold);box-shadow:0 28px 54px rgba(5,18,42,.3)}
+.card .coluna{width:46px;color:var(--gold2);transition:transform .35s ease}
 .card:hover .coluna{transform:translateY(-5px)}
 .card .categoria{color:#b9c7de}.card p{color:#d5deee}.card .para-quem{color:#fff}
-.card a{align-self:flex-start;color:var(--gold2);border:1px solid var(--gold);padding:11px 16px;text-decoration:none;transition:background .25s,color .25s,transform .25s}
-.card a:hover{background:var(--gold);color:var(--navy);text-decoration:none;transform:translateY(-2px)}
+.card a{align-self:stretch;text-align:center;color:var(--navy);background:linear-gradient(180deg,var(--gold2),var(--gold));border:1px solid var(--gold2);border-radius:3px;padding:13px 16px;text-decoration:none;letter-spacing:.02em;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.card a:hover{background:var(--gold2);color:var(--navy);text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,162,75,.28)}
 .btn-whats,.btn-claro,.btn-escuro{position:relative;overflow:hidden}
 .btn-whats::after,.btn-claro::after,.btn-escuro::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
 .btn-whats:hover::after,.btn-claro:hover::after,.btn-escuro:hover::after{transform:translateX(120%)}
 .faixa-imagem img{transition:transform .8s cubic-bezier(.22,.61,.36,1)}
 .faixa-imagem:hover img{transform:scale(1.025)}
-.footer-balanca{width:64px;color:var(--gold2);margin:0 auto 14px}
+.footer-balanca{width:72px;color:var(--gold2);margin:0 auto 16px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 @media(max-width:900px){
- .hero{min-height:100svh;padding:122px 22px 78px;align-items:flex-end}
+ .hero{min-height:100svh;padding:96px 22px 34px;align-items:flex-end}
  .hero::after{inset:10px}
- .hero-bg{object-position:58% 12%}
- .hero-veu{background:linear-gradient(0deg,rgba(3,10,26,.98) 0%,rgba(3,10,26,.9) 52%,rgba(3,10,26,.38) 82%,rgba(3,10,26,.48) 100%)}
+ /* No celular a foto fica no topo, em largura cheia e altura contida:
+    o rosto aparece inteiro acima do texto, sem virar um fundo gigante. */
+ .hero-bg{top:54px;right:auto;left:0;width:100%;height:54%;object-position:50% 0%;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%)}
+ .hero-veu{background:linear-gradient(180deg,rgba(3,10,26,.22) 0%,rgba(3,10,26,.34) 30%,rgba(3,10,26,.9) 56%,rgba(3,10,26,.99) 72%,var(--navy) 100%)}
  .hero-texto{max-width:100%}
- .hero-balanca{width:72px;margin-bottom:16px}
- .hero h1{font-size:clamp(38px,11vw,54px)}
- .selos{padding:20px}
+ .hero-balanca{width:66px;margin-bottom:12px;color:var(--gold2);filter:drop-shadow(0 2px 8px rgba(3,10,26,.85))}
+ .hero-kicker{font-size:10.5px;letter-spacing:2.2px;line-height:1.55}
+ .hero h1{font-size:clamp(36px,10.5vw,46px);margin:12px 0}
+ .hero-sub{font-size:16px;line-height:1.55}
+ .hero-nome{margin:20px 0 2px;font-size:19px}
+ .hero-nome span{font-size:11px;letter-spacing:1.6px}
+ .hero-acoes{flex-direction:row;flex-wrap:nowrap;gap:10px;margin:20px 0 22px}
+ .hero-acoes .btn-whats,.hero-acoes .btn-claro{width:auto;flex:1;justify-content:center;padding:13px 10px;font-size:13.5px}
+ .selos{grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
+ .selos strong{font-size:12px;line-height:1.35}
+ .selos span{font-size:11px;line-height:1.4}
  .hero-rolar{display:none}
+ .secao-balanca{width:72px}
 }
