@@ -438,3 +438,22 @@ nav a::after{background:var(--gold2);height:1px}
 .hero-texto{width:100%;max-width:none;align-self:stretch}
 .hero-kicker{max-width:760px}
 .selos{width:100%}
+
+/* ===== v13: só o topo — ícone discreto no lugar do ED grande,
+   título menor e nome/OAB legíveis sem o flutuante por cima ===== */
+.hero-logo-grande{display:none}
+.hero-icone{position:absolute;top:126px;right:5vw;width:78px;height:auto;color:var(--gold2);
+  opacity:.9;z-index:0;pointer-events:none;filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
+.hero h1{font-size:clamp(44px,5vw,68px);max-width:680px}
+@media(max-width:1100px){
+  .hero-icone{width:62px;top:120px}
+}
+@media(max-width:900px){
+  .hero{padding-top:124px}
+  .hero-icone{top:108px;right:22px;width:42px;opacity:.92}
+  .hero-kicker{max-width:calc(100% - 58px)}
+  .hero h1{font-size:clamp(35px,10vw,43px);line-height:1.13;margin:20px 0;max-width:100%}
+  .hero-sub{max-width:100%}
+  .hero-nome{padding-right:74px}
+  .hero-nome span{white-space:normal;font-size:9.5px;letter-spacing:1.7px;line-height:1.7}
+}
