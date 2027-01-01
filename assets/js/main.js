@@ -79,9 +79,3 @@ if (flutuante && formulario && 'IntersectionObserver' in window) {
   }, { threshold: 0.12 }).observe(formulario);
 }
 
-/* E também fica fora do hero, para não cobrir os selos de confiança. */
-if (flutuante) {
-  const alternarFlutuante = () => flutuante.classList.toggle('oculto-inicio', scrollY < innerHeight * 0.72);
-  addEventListener('scroll', alternarFlutuante, { passive: true });
-  alternarFlutuante();
-}
