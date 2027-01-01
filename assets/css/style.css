@@ -756,3 +756,28 @@ footer a{color:var(--navy)}
   nav{background:rgba(236,226,208,.98);border-bottom-color:var(--linha)}
   .selos li+li{border-top-color:#d8c9a8}
 }
+
+/* ===== v18: fluidez no celular (visual idêntico) =====
+   Sem blur no header fixo, sombras mais baratas ao rolar,
+   revelações curtas só com transform/opacity e fundo menor. */
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(236,226,208,.97)}
+.faixa-imagem img{filter:none}
+.reveal{transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.visivel{transform:none}
+.cards .card,.passos li{transition-delay:calc(var(--i,0)*60ms)}
+.hero .reveal{transition-delay:calc(var(--i,0)*70ms)}
+@media(max-width:900px){
+  header.rolado{box-shadow:0 4px 14px rgba(23,54,95,.10)}
+  .card,.trajetoria-bloco{box-shadow:0 6px 18px rgba(23,54,95,.09)}
+  .passos li,.faq details{box-shadow:0 5px 14px rgba(23,54,95,.07)}
+  .faixa-imagem img,.sobre-foto img,.cartao img{box-shadow:0 8px 20px rgba(23,54,95,.14)}
+  form{box-shadow:0 10px 24px rgba(23,54,95,.12)}
+  .hero-acoes .btn-whats,form .btn-whats{box-shadow:0 6px 16px rgba(23,54,95,.20)}
+  .flutuante{box-shadow:0 6px 16px rgba(23,54,95,.24)}
+  #como-funciona{background:linear-gradient(90deg,rgba(219,226,234,.96),rgba(219,226,234,.90) 55%,rgba(211,220,229,.95)),
+    url('../img/fundo-como-funciona-800.jpg?v=18') center/cover}
+  .card,.passos li,.faq details,.cartao img{transition-property:transform,opacity,border-color,background-color}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
