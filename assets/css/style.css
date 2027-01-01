@@ -253,3 +253,46 @@ form .btn-whats{padding:17px;font-size:16px}
  .sobre{grid-template-columns:1fr}
  .sobre-foto{margin:0 auto}
 }
+
+/* ===== v6: checklist sem depender do Eduardo ===== */
+@font-face{font-family:'Eduardo Display';src:url('../fonts/display-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Eduardo Serif';src:url('../fonts/serif-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Eduardo Serif';src:url('../fonts/serif-600.woff2') format('woff2');font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Eduardo Sans';src:url('../fonts/sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Eduardo Sans';src:url('../fonts/sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{--serif:'Eduardo Serif',Georgia,'Times New Roman',serif;--sans:'Eduardo Sans',-apple-system,'Segoe UI',Arial,sans-serif;--display:'Eduardo Display','Eduardo Serif',Georgia,serif}
+h1,h2,h3,.marca-texto,.footer-nome,.hero-nome,.form-cabeca h3{font-family:var(--display)}
+body{font-family:var(--serif)}
+.pular{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gold);color:var(--navy);font-family:var(--sans);font-weight:700;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .25s ease}
+.pular:focus{top:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+form input:focus-visible,form select:focus-visible,form textarea:focus-visible{outline:none}
+.faq details .reveal,.faq details.reveal{transition-delay:calc(var(--i,0)*70ms)}
+.faixa .faq details{background:var(--bg)}
+/* contato: intro e cartão à esquerda, formulário à direita no desktop */
+.contato-grid{grid-template-columns:1fr 1fr;grid-template-areas:'intro form' 'lado form';column-gap:56px;row-gap:8px}
+.contato-intro{grid-area:intro}.contato-lado{grid-area:lado}#form-contato{grid-area:form;align-self:start}
+.contato .intro{margin-bottom:10px}
+.flutuante{transition:transform .25s ease,opacity .3s ease}
+.flutuante.oculto-form{opacity:0;pointer-events:none;transform:translateY(16px) scale(.9)}
+/* rodapé em blocos */
+.footer-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:40px;text-align:center;align-items:start}
+.footer-bloco h3{font-family:var(--sans);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-bottom:16px}
+.footer-bloco p{margin-bottom:9px;line-height:1.6}
+.footer-bloco .footer-sub{margin:8px 0 0}
+.logo-footer{margin:0 auto 14px}
+.credito{border-top:1px solid rgba(227,197,124,.22);padding-top:22px;max-width:1080px;margin-left:auto;margin-right:auto}
+@media(max-width:900px){
+  /* selos empilhados e legíveis, sem aperto */
+  .selos{grid-template-columns:1fr;gap:0;padding:8px 20px}
+  .selos li{padding:13px 2px;border-top:1px solid rgba(227,197,124,.22)}
+  .selos li:first-child{border-top:0}
+  .selos strong{font-size:14px;margin-bottom:2px}
+  .selos span{font-size:12.5px}
+  .hero{padding-top:104px}
+  .btn-topo{font-size:12px;padding:9px 13px}
+  /* formulário primeiro no celular, cartão depois */
+  .contato-grid{grid-template-columns:1fr;grid-template-areas:'intro' 'form' 'lado';row-gap:34px}
+  .footer-grid{grid-template-columns:1fr;gap:34px}
+}
+.flutuante.oculto-inicio{opacity:0;pointer-events:none;transform:translateY(16px) scale(.9)}
