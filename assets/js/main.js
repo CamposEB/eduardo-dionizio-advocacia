@@ -43,31 +43,27 @@ if (reduzMovimento || !('IntersectionObserver' in window)) {
         observador.unobserve(e.target);
       }
     });
-  }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 60px 0px' });
   revelaveis.forEach(el => observador.observe(el));
-  const revelarVisiveis = () => revelaveis.forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('visivel');
-  });
-  addEventListener('scroll', revelarVisiveis, { passive: true });
-  addEventListener('load', revelarVisiveis);
-  setTimeout(revelarVisiveis, 400);
 }
 
+/* Um único listener de rolagem, limitado a um quadro por vez:
+   nada de ler layout nem alternar classes a cada evento. */
 let ultimoY = 0;
+let quadroPendente = false;
 const topo = document.getElementById('topo');
-addEventListener('scroll', () => {
+const aoRolar = () => {
+  quadroPendente = false;
   const y = scrollY;
-  topo.classList.toggle('oculto', y > 160 && y > ultimoY && !menu.classList.contains('aberto'));
-  topo.classList.toggle('rolado', y > 24);
+  const ocultar = y > 160 && y > ultimoY && !menu.classList.contains('aberto');
+  if (ocultar !== topo.classList.contains('oculto')) topo.classList.toggle('oculto', ocultar);
+  const rolado = y > 24;
+  if (rolado !== topo.classList.contains('rolado')) topo.classList.toggle('rolado', rolado);
   ultimoY = y;
+};
+addEventListener('scroll', () => {
+  if (!quadroPendente) { quadroPendente = true; requestAnimationFrame(aoRolar); }
 }, { passive: true });
-
-const heroBg = document.querySelector('.hero-bg');
-if (heroBg && !reduzMovimento) {
-  addEventListener('scroll', () => {
-    if (scrollY < innerHeight) heroBg.style.translate = `0 ${scrollY * 0.12}px`;
-  }, { passive: true });
-}
 
 /* O botão flutuante sai de cena enquanto o formulário está na tela,
    para nunca cobrir campos nem o botão de enviar. */
